@@ -1,6 +1,6 @@
 {
   "name": "@tezam/pulse",
-  "version": "0.3.0-alpha.1",
+  "version": "0.4.0-alpha.1",
   "private": true,
   "description": "Experimental action-readiness scheduler, Capsule compiler, and policy-aware read SDK",
   "type": "module",
@@ -62,6 +62,16 @@
       "types": "./types/vite-asset-capsule.d.mts",
       "import": "./src/vite-asset-capsule.mjs",
       "default": "./src/vite-asset-capsule.mjs"
+    },
+    "./action-compiler": {
+      "types": "./types/action-compiler.d.mts",
+      "import": "./src/action-compiler.mjs",
+      "default": "./src/action-compiler.mjs"
+    },
+    "./action-projection": {
+      "types": "./types/action-projection.d.mts",
+      "import": "./src/action-projection.mjs",
+      "default": "./src/action-projection.mjs"
     }
   },
   "scripts": {

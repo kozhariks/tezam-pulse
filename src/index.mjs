@@ -7,3 +7,5 @@ export * from './capsule.mjs';
 export * from './asset-frontier.mjs';
 export * from './capsule-server.mjs';
 export * from './asset-capsule.mjs';
+export * from './action-compiler.mjs';
+export * from './action-projection.mjs';

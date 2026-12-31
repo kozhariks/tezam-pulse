@@ -108,3 +108,7 @@ Build-time Vite integration and route-aware resource selection:
 entry variants, strict static closure, monorepo source identifiers, measured
 encoded payload model, declared demand and conservative legacy selection.
 No automatic source splitting or production speed claim.
+
+## Action Compiler (v0.4.0-alpha.1)
+
+[Action Compiler integration and isolated browser fixture](docs/ACTION-COMPILER.md). Bounded counterexample-guided search over declared tasks, isolated action replays, protected roots, training/holdout and conservative scheduler-plan activation.

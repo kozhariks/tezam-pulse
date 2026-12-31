@@ -112,3 +112,7 @@ No automatic source splitting or production speed claim.
 ## Action Compiler (v0.4.0-alpha.1)
 
 [Action Compiler integration and isolated browser fixture](docs/ACTION-COMPILER.md). Bounded counterexample-guided search over declared tasks, isolated action replays, protected roots, training/holdout and conservative scheduler-plan activation.
+
+## Build Delivery Audit (v0.5.0-alpha.1)
+
+[Build Delivery Audit](docs/BUILD-DELIVERY-AUDIT.md) checks declared route and offline dependency closure against the build and actual precache list. Report-only; no automatic removal or functional offline guarantee.

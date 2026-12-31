@@ -1,0 +1,117 @@
+{
+  "description": "Read-only derived static entry and catalog route graph of a local TEZAM webclient dist built 29 December 2026. Reconstructed from HTML, es-module-lexer and Vite mapDeps, not the original Vite manifest. Gzip6 local measurements, not live HTTP payloads. Omits HTML, env config, fonts, images, API, other runtime/dynamic routes; not a whole-app inventory.",
+  "manifest": {
+    "src/index.tsx": {
+      "file": "assets/index-CQri6Dz-.js",
+      "isEntry": true,
+      "imports": [
+        "assets/vendor-react-DHSgpgl2.js",
+        "assets/vendor-i18n-Sn8w6fYU.js",
+        "assets/vendor-query-DV6dvVYA.js",
+        "assets/vendor-radix-B0UBEHMw.js"
+      ],
+      "css": [
+        "assets/index-DMyfRHKI.css"
+      ],
+      "dynamicImports": [
+        "assets/index-C2zLq0wi.js"
+      ]
+    },
+    "assets/vendor-react-DHSgpgl2.js": {
+      "file": "assets/vendor-react-DHSgpgl2.js"
+    },
+    "assets/vendor-i18n-Sn8w6fYU.js": {
+      "file": "assets/vendor-i18n-Sn8w6fYU.js",
+      "imports": [
+        "assets/vendor-react-DHSgpgl2.js"
+      ]
+    },
+    "assets/vendor-query-DV6dvVYA.js": {
+      "file": "assets/vendor-query-DV6dvVYA.js",
+      "imports": [
+        "assets/vendor-react-DHSgpgl2.js"
+      ]
+    },
+    "assets/vendor-radix-B0UBEHMw.js": {
+      "file": "assets/vendor-radix-B0UBEHMw.js",
+      "imports": [
+        "assets/vendor-react-DHSgpgl2.js"
+      ]
+    },
+    "assets/index-C2zLq0wi.js": {
+      "file": "assets/index-C2zLq0wi.js",
+      "imports": [
+        "src/index.tsx",
+        "assets/vendor-react-DHSgpgl2.js",
+        "assets/vendor-radix-B0UBEHMw.js",
+        "assets/vendor-i18n-Sn8w6fYU.js",
+        "assets/vendor-query-DV6dvVYA.js",
+        "assets/formatDiscountPercentBadge-CQ1mClFb.js",
+        "assets/catalogExtrasApi-BJAxJSjX.js",
+        "assets/skeletons-DLL4wfM7.js",
+        "assets/label-DnYiblIi.js",
+        "assets/checkbox-B2CIX5qX.js",
+        "assets/verticalOpsApi-DGXObWc4.js"
+      ]
+    },
+    "assets/verticalOpsApi-DGXObWc4.js": {
+      "file": "assets/verticalOpsApi-DGXObWc4.js",
+      "imports": [
+        "src/index.tsx"
+      ]
+    },
+    "assets/checkbox-B2CIX5qX.js": {
+      "file": "assets/checkbox-B2CIX5qX.js",
+      "imports": [
+        "assets/vendor-react-DHSgpgl2.js",
+        "assets/vendor-radix-B0UBEHMw.js",
+        "src/index.tsx"
+      ]
+    },
+    "assets/label-DnYiblIi.js": {
+      "file": "assets/label-DnYiblIi.js",
+      "imports": [
+        "assets/vendor-react-DHSgpgl2.js",
+        "assets/vendor-radix-B0UBEHMw.js",
+        "src/index.tsx"
+      ]
+    },
+    "assets/skeletons-DLL4wfM7.js": {
+      "file": "assets/skeletons-DLL4wfM7.js",
+      "imports": [
+        "assets/vendor-react-DHSgpgl2.js",
+        "src/index.tsx"
+      ]
+    },
+    "assets/catalogExtrasApi-BJAxJSjX.js": {
+      "file": "assets/catalogExtrasApi-BJAxJSjX.js",
+      "imports": [
+        "src/index.tsx",
+        "assets/vendor-react-DHSgpgl2.js",
+        "assets/verticalOpsApi-DGXObWc4.js",
+        "assets/label-DnYiblIi.js",
+        "assets/vendor-radix-B0UBEHMw.js",
+        "assets/vendor-query-DV6dvVYA.js"
+      ]
+    },
+    "assets/formatDiscountPercentBadge-CQ1mClFb.js": {
+      "file": "assets/formatDiscountPercentBadge-CQ1mClFb.js",
+      "imports": []
+    }
+  },
+  "encodedSizes": {
+    "assets/index-CQri6Dz-.js": 230333,
+    "assets/vendor-react-DHSgpgl2.js": 53572,
+    "assets/vendor-i18n-Sn8w6fYU.js": 133230,
+    "assets/vendor-query-DV6dvVYA.js": 10270,
+    "assets/vendor-radix-B0UBEHMw.js": 34227,
+    "assets/index-DMyfRHKI.css": 42126,
+    "assets/index-C2zLq0wi.js": 41957,
+    "assets/verticalOpsApi-DGXObWc4.js": 254,
+    "assets/checkbox-B2CIX5qX.js": 472,
+    "assets/label-DnYiblIi.js": 576,
+    "assets/skeletons-DLL4wfM7.js": 1027,
+    "assets/catalogExtrasApi-BJAxJSjX.js": 4567,
+    "assets/formatDiscountPercentBadge-CQ1mClFb.js": 141
+  }
+}

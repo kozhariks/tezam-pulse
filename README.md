@@ -1,8 +1,12 @@
 # TEZAM Pulse ⚡
 
-**Action-first scheduling SDK / исследовательский прототип.** v0.1.0-alpha.1 · Private R&D.
+**Action-first scheduling SDK / исследовательский прототип.** v0.2.0-alpha.1 · Private R&D.
 
 Pulse управляет не просто временем загрузки страницы, а временем до конкретного полезного действия (каталог доступен, можно выбрать товар, открыть бронь). Сначала критический граф, затем остальные операции. Браузер и сервер не меняют криптографию, авторизацию или бизнес-правила.
+
+## Pulse Capsule (v0.2)
+
+Action-specific graph compiler, trusted server aggregate adapter and conservative Vite asset frontier. `npm run bench:capsule` measures the actual compiler on the synthetic shared-link fixture. Combined declared split+aggregate reduced first-action p50 by 41.6% on modeled 2G and 36.0% on modeled Slow 4G; an expensive candidate is automatically rejected. The complete logical workload is preserved; no real TEZAM acceleration has been measured. See [Capsule architecture, full benchmark and local TEZAM audit](docs/CAPSULE.md). Interactive browser demo: `/examples/capsule-demo.html` after `npm run demo`. Use `npm run bench:assets -- --help` for offline Vite manifest audit.
 
 ## Что реализовано
 

@@ -1,8 +1,8 @@
 {
   "name": "@tezam/pulse",
-  "version": "0.1.0-alpha.1",
+  "version": "0.2.0-alpha.1",
   "private": true,
-  "description": "Experimental action-readiness scheduler and policy-aware read SDK",
+  "description": "Experimental action-readiness scheduler, Capsule compiler, and policy-aware read SDK",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -37,12 +37,29 @@
       "types": "./types/action-frontier.d.mts",
       "import": "./src/action-frontier.mjs",
       "default": "./src/action-frontier.mjs"
+    },
+    "./capsule": {
+      "types": "./types/capsule.d.mts",
+      "import": "./src/capsule.mjs",
+      "default": "./src/capsule.mjs"
+    },
+    "./asset-frontier": {
+      "types": "./types/asset-frontier.d.mts",
+      "import": "./src/asset-frontier.mjs",
+      "default": "./src/asset-frontier.mjs"
+    },
+    "./capsule-server": {
+      "types": "./types/capsule-server.d.mts",
+      "import": "./src/capsule-server.mjs",
+      "default": "./src/capsule-server.mjs"
     }
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "bench": "node bench/benchmark.mjs",
-    "demo": "python3 -m http.server 8765 --bind 127.0.0.1"
+    "demo": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "bench:capsule": "node bench/capsule-benchmark.mjs",
+    "bench:assets": "node bench/asset-audit.mjs"
   },
   "files": [
     "src",

@@ -1,0 +1,14 @@
+import { compileCapsule, PulseScheduler, CapsuleServer, analyzeAssetFrontier, type CapsuleTask } from '@tezam/pulse';
+import { compileCapsule as compileSubpath } from '@tezam/pulse/capsule';
+import { analyzeAssetFrontier as assetSubpath } from '@tezam/pulse/asset-frontier';
+import { CapsuleServer as ServerSubpath } from '@tezam/pulse/capsule-server';
+const tasks: CapsuleTask[] = [{ id: 'shell', effect: 'asset', bytes: 42, serverMs: 1, run: () => 'ready' }];
+const plan = compileCapsule({ tasks, targets: ['shell'], network: { rttMs: 200, downKbps: 1000 } });
+const outcome = await new PulseScheduler().run(plan.tasks, { onReady: s => { if (s.isCurrent()) s.results.get('shell'); } });
+if (outcome.isCurrent()) plan.manifest.criticalIds;
+const report = analyzeAssetFrontier({ manifest: { root: { file: 'assets/root.js', isEntry: true } }, encodedSizes: { 'assets/root.js': 42 } });
+report.bytes.required.totalEncodedBytes;
+const server = new CapsuleServer<object,object>({ authenticate: async ({ requestContext }) => ({ tenant: 'demo', route: 'catalog', generation: 1, principalContext: requestContext }), operations: { one: { method: 'GET', readOnly: true, argsSchema: {}, outputSchema: { ok: 'boolean' }, authorize: ({context}) => context.tenant === 'demo', execute: async () => ({ ok: true }) } }, aggregates: { start: { route: 'catalog', argsSchema: {}, members: [{ id: 'one', operation: 'one' }] } } });
+const response = await server.execute({ aggregate: 'start', args: {} }, { requestContext: {}, expectedGeneration: 1 });
+response.members.one;
+void [compileSubpath, assetSubpath, ServerSubpath];

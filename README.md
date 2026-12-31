@@ -100,3 +100,11 @@ Action Frontier toy tests: 128 synthetic booking states reduce to 4 distinct beh
 TEZAM pilot with feature flag: admin catalog, Telegram Mini App, tenant web storefront; original vs optimized conventional vs Pulse with identical actions, outputs, cache/device/network, p50/p95. No code from the existing private TEZAM repository or live credentials is bundled. No production changes are made by this prototype. More detail: [research roadmap](docs/RESEARCH.md) and [TEZAM pilot integration contract](docs/TEZAM-INTEGRATION.md).
 
 Private R&D — no public release/license or automatic package publication.
+
+## Asset Capsule (v0.3.0-alpha.1)
+
+Build-time Vite integration and route-aware resource selection:
+[Asset Capsule integration](docs/ASSET-CAPSULE.md). Explicit independent
+entry variants, strict static closure, monorepo source identifiers, measured
+encoded payload model, declared demand and conservative legacy selection.
+No automatic source splitting or production speed claim.

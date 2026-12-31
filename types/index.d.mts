@@ -6,3 +6,4 @@ export * from './action-frontier.mjs';
 export * from './capsule.mjs';
 export * from './asset-frontier.mjs';
 export * from './capsule-server.mjs';
+export * from './asset-capsule.mjs';

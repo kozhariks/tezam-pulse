@@ -1,6 +1,6 @@
 {
   "name": "@tezam/pulse",
-  "version": "0.9.0-alpha.1",
+  "version": "0.10.0-alpha.1",
   "private": true,
   "description": "Experimental action-readiness scheduler, Capsule compiler, and policy-aware read SDK",
   "type": "module",
@@ -107,6 +107,26 @@
       "types": "./types/build-fingerprint.d.mts",
       "import": "./src/build-fingerprint.mjs",
       "default": "./src/build-fingerprint.mjs"
+    },
+    "./waste-audit": {
+      "types": "./types/waste-audit.d.mts",
+      "import": "./src/waste-audit.mjs",
+      "default": "./src/waste-audit.mjs"
+    },
+    "./mobile-audit": {
+      "types": "./types/mobile-audit.d.mts",
+      "import": "./src/mobile-audit.mjs",
+      "default": "./src/mobile-audit.mjs"
+    },
+    "./public-packet": {
+      "types": "./types/public-packet.d.mts",
+      "import": "./src/public-packet.mjs",
+      "default": "./src/public-packet.mjs"
+    },
+    "./public-delivery": {
+      "types": "./types/public-delivery.d.mts",
+      "import": "./src/public-delivery.mjs",
+      "default": "./src/public-delivery.mjs"
     }
   },
   "scripts": {

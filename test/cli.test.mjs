@@ -20,3 +20,11 @@ test('invalid input, command and incomplete execution fail with sanitized output
 test('input size is bounded without emitting source data',()=>{
  const r=run('plan','x'.repeat(2*1024*1024+1));assert.equal(r.status,1);assert.match(r.stderr,/INPUT_LIMIT/);assert(r.stderr.length<100);
 });
+
+test('CLI roundtrips portable public packets and rejects private classification',()=>{
+ const contract={classification:'public-static',schemaId:'catalog',scopeId:'fixture',revision:'r1',key:'id',fields:[{name:'id',type:'integer',nullable:false}]};
+ const rows=[{id:1},{id:2}];
+ const p=run('pack-public',JSON.stringify({contract,rows}));assert.equal(p.status,0,p.stderr);
+ const u=run('unpack-public',JSON.stringify({contract,packet:JSON.parse(p.stdout)}));assert.equal(u.status,0,u.stderr);assert.deepEqual(JSON.parse(u.stdout),rows);
+ const bad=run('pack-public',JSON.stringify({contract:{...contract,classification:'personal'},rows}));assert.equal(bad.status,1);
+});

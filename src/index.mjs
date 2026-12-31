@@ -15,3 +15,6 @@ export * from './journey-selector.mjs';
 export * from './journey-planner.mjs';
 export * from './execution-witness.mjs';
 export * from './release-certificate.mjs';
+export * from './waste-audit.mjs';
+export * from './mobile-audit.mjs';
+export * from './public-packet.mjs';

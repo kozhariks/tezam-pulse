@@ -108,3 +108,6 @@ CPU/memory/network overhead, test coverage for cancellations and stale
 state, signed artifact and rollback integration, documented adapter
 contract and stable versioned schemas. No market-first or universal speed
 guarantee is asserted.
+
+## v0.10 extension: data-plane and mobile experience
+The public snapshot data plane adds lossless column encoding, exact revision deltas, a race-safe client store and measured selection against already compressed JSON. It is deliberately public-static only, not a general private-data compression layer. Waste and Mobile Usability audits are report-only and can feed approved graph candidates and release tests. The browser fixture shows a substantial 2G improvement but much smaller/negative gains for some 4G candidates; the engine must reject non-beneficial representations. See [Public Delivery](PUBLIC-DELIVERY.md), [Waste Audit](WASTE-AUDIT.md), [Mobile Audit](MOBILE-AUDIT.md).

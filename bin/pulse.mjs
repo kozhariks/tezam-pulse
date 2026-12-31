@@ -5,9 +5,12 @@ import {generateJourneyPlans} from '../src/journey-planner.mjs';
 import {verifyJourneyExecution} from '../src/execution-witness.mjs';
 import {hashPulseBuild} from '../src/build-fingerprint.mjs';
 import {canonicalJSON} from '../src/verify.mjs';
+import {auditWaste} from '../src/waste-audit.mjs';
+import {auditMobileUsability} from '../src/mobile-audit.mjs';
+import {packPublicTable,unpackPublicTable,createPublicTableDelta,applyPublicTableDelta,hashPublicTable} from '../src/public-packet.mjs';
 
-const commands={plan:generateJourneyPlans,'verify-execution':verifyJourneyExecution,'fingerprint-build':hashPulseBuild};
-const usage='pulse <plan|verify-execution|fingerprint-build> < input.json\nOutputs one JSON document; errors use stderr and nonzero exit status.\n';
+const commands={plan:generateJourneyPlans,'verify-execution':verifyJourneyExecution,'fingerprint-build':hashPulseBuild,'waste-audit':auditWaste,'mobile-audit':auditMobileUsability,'pack-public':packPublicTable,'unpack-public':unpackPublicTable,'delta-public':createPublicTableDelta,'apply-public-delta':applyPublicTableDelta,'hash-public':hashPublicTable};
+const usage='pulse <plan|verify-execution|fingerprint-build|waste-audit|mobile-audit|pack-public|unpack-public|delta-public|apply-public-delta|hash-public> < input.json\nOutputs one JSON document; errors use stderr and nonzero exit status.\n';
 const [name,...args]=process.argv.slice(2);
 if(name==='--help'||name==='-h'){process.stdout.write(usage);}
 else if(!Object.hasOwn(commands,name)||args.length){process.stderr.write(usage);process.exitCode=2;}

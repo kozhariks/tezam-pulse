@@ -128,3 +128,6 @@ Deterministic graph-derived stage plans, paired verification, explicit bounded s
 
 ## Pulse Execution Witness & Signed Release (v0.9)
 Measured task execution, transcript commitment, ECDSA-scoped build-bound releases, and offline JSON CLI. See [architecture](docs/ARCHITECTURE.md) and [release integration](docs/RELEASE-CERTIFICATE.md). The Python adapter exercises planning portability, not universal automatic acceleration.
+
+## Pulse Public Delivery & Waste Audit (v0.10)
+Lossless public table packing and versioned deltas, measured conventional-vs-Pulse wire selection, atomic snapshot store, deterministic [Waste Audit](docs/WASTE-AUDIT.md) and [Mobile Usability Audit](docs/MOBILE-AUDIT.md). See [Public Delivery](docs/PUBLIC-DELIVERY.md) for controlled mobile results and required integration boundaries.

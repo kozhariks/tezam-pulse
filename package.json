@@ -1,0 +1,57 @@
+{
+  "name": "@tezam/pulse",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "Experimental action-readiness scheduler and policy-aware read SDK",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.mts",
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    },
+    "./scheduler": {
+      "types": "./types/scheduler.d.mts",
+      "import": "./src/scheduler.mjs",
+      "default": "./src/scheduler.mjs"
+    },
+    "./observe": {
+      "types": "./types/observe.d.mts",
+      "import": "./src/observe.mjs",
+      "default": "./src/observe.mjs"
+    },
+    "./verify": {
+      "types": "./types/verify.d.mts",
+      "import": "./src/verify.mjs",
+      "default": "./src/verify.mjs"
+    },
+    "./safe-reads": {
+      "types": "./types/safe-reads.d.mts",
+      "import": "./src/safe-reads.mjs",
+      "default": "./src/safe-reads.mjs"
+    },
+    "./action-frontier": {
+      "types": "./types/action-frontier.d.mts",
+      "import": "./src/action-frontier.mjs",
+      "default": "./src/action-frontier.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bench": "node bench/benchmark.mjs",
+    "demo": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "files": [
+    "src",
+    "types",
+    "docs",
+    "examples",
+    "bench",
+    "README.md"
+  ],
+  "license": "UNLICENSED",
+  "types": "./types/index.d.mts"
+}

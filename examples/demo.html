@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Интерактивная симуляция TEZAM Pulse: граф зависимостей и время до первого действия">
+  <title>TEZAM Pulse — лаборатория загрузки</title>
+  <style>
+    :root {
+      color-scheme: dark; --bg:#080d18; --panel:#111a2b; --panel-2:#0e1726; --line:#27354d;
+      --text:#edf3ff; --mute:#96a5bf; --blue:#79a6ff; --cyan:#40b5f1; --green:#41d7aa;
+      --amber:#f6cb73; --purple:#ad8dff; --red:#ff8592; --shadow:0 18px 55px #0005;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *,*:before,*:after{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:radial-gradient(ellipse at 74% -14%,#15334c 0,transparent 37%),radial-gradient(ellipse at -10% 12%,#202c52 0,transparent 28%),var(--bg);min-height:100vh;line-height:1.55}
+    button,select,input{font:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.42;cursor:not-allowed}
+    :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .wrap{max-width:1510px;margin:auto;padding:clamp(16px,3vw,44px)}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(30px,5vw,55px)}
+    .brand{display:flex;gap:12px;align-items:center;font-size:21px;font-weight:780;letter-spacing:-.05em;line-height:1.05}
+    .mark{width:37px;height:37px;display:grid;place-items:center;background:linear-gradient(145deg,#2448ab,#1a83a1);border:1px solid #6c8fff55;border-radius:11px;box-shadow:0 0 28px #536ceb35}
+    .mark svg{height:25px;width:25px}
+    .brand b{color:#69d9d4;font-weight:800}
+    .eyebrow{font-size:10px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:#b5c3de;margin:0 0 7px}
+    .badge{font-size:11px;border:1px solid #53688d64;background:#19253e;padding:5px 10px;border-radius:999px;color:#b4c6ea;font-weight:650;white-space:nowrap;letter-spacing:.04em}
+    .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:24px;align-items:end;margin-bottom:25px}
+    h1{font-size:clamp(29px,4.2vw,55px);letter-spacing:-.055em;line-height:1.05;margin:0 0 14px;max-width:850px}
+    h1 em{font-style:normal;color:var(--green)}
+    .hero p{color:var(--mute);font-size:clamp(14px,1.25vw,17px);max-width:835px;margin:0;line-height:1.65}
+    .hero-verdict{background:linear-gradient(140deg,#17263eaa,#0f1b28bb);border:1px solid #354d65;border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);min-height:122px}
+    .hero-verdict .label{font-size:12px;color:#aaafc4;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+    .hero-verdict .gain{font-size:clamp(26px,3.8vw,42px);font-weight:770;letter-spacing:-.05em;color:var(--green);line-height:1.1;margin:7px 0 4px;font-variant-numeric:tabular-nums}
+    .hero-verdict .note{font-size:12px;color:var(--mute)}
+    .controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;background:linear-gradient(110deg,#142139,#101825);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
+    .field{display:flex;gap:7px;flex-direction:column;min-width:170px}
+    .field label,.field .label{display:block;color:#aab8cf;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+    select{height:43px;min-width:180px;border:1px solid #3b4e6d;background:#0d1627;color:var(--text);padding:0 12px;border-radius:9px;font-weight:650}
+    .profile-info{min-width:150px;flex:1;align-self:center;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.5}
+    .profile-info strong{display:block;color:var(--text);font-size:14px}
+    .actions{display:flex;gap:8px;margin-left:auto}
+    .primary,.secondary{height:43px;padding:0 16px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:760}
+    .primary{border:1px solid #78e3cb52;color:#071525;background:linear-gradient(140deg,#64e3c2,#78b3ff);box-shadow:0 8px 24px #35b4ba22}
+    .primary:hover:not(:disabled){filter:brightness(1.09)}
+    .secondary{border:1px solid #4b5c75;background:#1a293e;color:#bcd1f1}
+    .secondary:hover:not(:disabled){background:#233750}
+    .status-strip{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:0 3px 14px;color:var(--mute);font-size:12px}
+    .dot{display:inline-block;width:8px;height:8px;border-radius:100%;margin-right:7px;background:#8993a5}
+    .dot.running{background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.5s ease infinite}
+    .dot.done{background:var(--green);box-shadow:0 0 9px #41d7aa75}
+    .dot.error{background:var(--red)}
+    @keyframes pulse{50%{opacity:.45}}
+    .compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+    .board{background:linear-gradient(145deg,#142136 0,#111a2b 42%,#0e1625 100%);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow);overflow:hidden}
+    .board.pulse{border-color:#2d766b66;background:linear-gradient(145deg,#132c32,#111b2d 45%,#0e1625)}
+    .board-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px}
+    .board h2{margin:0;font-size:19px;letter-spacing:-.035em;font-weight:750}
+    .badge.serial{background:#262c3c;border-color:#53617b;color:#b5bfda}
+    .badge.engine{background:#153a38;border-color:#2b7f7166;color:#75ecd0}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 18px}
+    .metric{background:#0b1524af;border:1px solid #2c3b4d;border-radius:10px;padding:10px 9px;min-width:0}
+    .metric label{display:block;color:#a6b0c5;font-size:10px;font-weight:650;line-height:1.35;min-height:27px}
+    .metric .value{font-size:clamp(16px,2.1vw,25px);font-weight:770;color:#dce7ff;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .pulse .metric:first-child .value{color:var(--green)}
+    .chart-labels{display:flex;justify-content:space-between;font-size:10px;color:#a0aec4;text-transform:uppercase;font-weight:750;letter-spacing:.06em;margin-bottom:6px;gap:15px}
+    .chart-labels span:last-child{text-align:right}
+    .axis{display:grid;grid-template-columns:clamp(86px,11vw,155px) minmax(0,1fr) 19px;gap:8px;align-items:center;height:25px;color:#93a6c4;font-size:10px;font-variant-numeric:tabular-nums}
+    .ticks{display:flex;justify-content:space-between;color:#91a5bd;min-width:0;position:relative;font-size:9px}
+    .ticks span{white-space:nowrap}
+    .rows{display:flex;flex-direction:column;gap:4px}
+    .row{display:grid;grid-template-columns:clamp(86px,11vw,155px) minmax(0,1fr) 19px;gap:8px;align-items:center;min-height:27px;font-size:11px}
+    .row-name{display:flex;align-items:center;gap:6px;line-height:1.06;font-weight:620;min-width:0}
+    .row-name .prio{width:7px;height:7px;border-radius:3px;flex:none}
+    .row-name .prio.critical{background:var(--green)} .row-name .prio.visible{background:var(--blue)} .row-name .prio.background{background:var(--purple)}
+    .row[data-prio="critical"] .row-name{color:#c4f6e5}
+    .row[data-prio="visible"] .row-name{color:#c6d9fc}
+    .row[data-prio="background"] .row-name{color:#bbb3d8}
+    .track{height:20px;min-width:0;position:relative;border-radius:4px;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#7799c61c calc(25% - 1px),#7799c61c 25%),#070d1887;border:1px solid #31425a55}
+    .track:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff03,transparent);pointer-events:none}
+    .bar{position:absolute;height:12px;top:3px;border-radius:3px;left:0;width:0;min-width:0;background:#49627e;opacity:0;transition:opacity .15s}
+    .row[data-state="running"] .bar,.row[data-state="done"] .bar,.row[data-state="aborted"] .bar{opacity:.95;min-width:3px}
+    .row[data-prio="critical"] .bar{background:linear-gradient(90deg,#269c8c,#70db9f)}
+    .row[data-prio="visible"] .bar{background:linear-gradient(90deg,#385ab4,#7aa8ff)}
+    .row[data-prio="background"] .bar{background:linear-gradient(90deg,#6852a7,#b391fa)}
+    .row[data-state="running"] .bar:after{content:"";position:absolute;right:0;height:100%;width:3px;background:white;box-shadow:0 0 8px white;animation:pulse .9s infinite}
+    .row[data-state="aborted"] .bar{background:var(--red);opacity:.6}
+    .ready-line{position:absolute;top:0;bottom:0;width:1px;background:#41d7aacb;left:0;display:none;pointer-events:none;box-shadow:0 0 6px #41d7aa88;z-index:3}
+    .row-state{display:grid;place-items:center;width:17px;height:17px;border-radius:5px;font-weight:800;font-size:10px;color:#7a8aa8;border:1px solid #46566e;background:#162337}
+    .row[data-state="done"] .row-state{background:#153a34;border-color:#278175;color:var(--green)}
+    .row[data-state="running"] .row-state{background:#25416e;border-color:#527fb6;color:#bcd9ff}
+    .row[data-state="aborted"] .row-state{background:#3d2334;border-color:#8f4961;color:var(--red)}
+    .row[data-state="failed"] .row-state{background:#3d2334;border-color:#8f4961;color:var(--red)}
+    .legend{display:flex;gap:11px;flex-wrap:wrap;margin:15px 0 0;color:#9daac1;font-size:10px;align-items:center}
+    .legend i{width:8px;height:8px;display:inline-block;margin-right:4px;border-radius:3px;vertical-align:1px}
+    .legend .green{background:var(--green)} .legend .blue{background:var(--blue)} .legend .violet{background:var(--purple)}
+    .legend .line{height:12px;width:1px;border-radius:0;background:var(--green);vertical-align:-2px}
+    .footer-box{margin-top:18px;border:1px solid var(--line);background:#101a2b;border-radius:15px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;color:var(--mute);font-size:12px;line-height:1.65}
+    .footer-box strong{color:#e4ecfc;font-size:14px;display:block;margin-bottom:4px}
+    .footer-box p{margin:0 0 7px}
+    .footer-box p:last-child{margin-bottom:0}
+    code{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:.95em;color:#acdeec;background:#0a1422;border-radius:5px;padding:2px 6px;overflow-wrap:anywhere;user-select:all}
+    .invariant{display:inline-flex;align-items:center;color:#a9cdbd;font-weight:650;gap:6px;min-height:24px}
+    .invariant.fail{color:var(--red)}
+    @media(max-width:960px){.hero{grid-template-columns:1fr}.hero-verdict{min-height:0}.hero-verdict .gain{font-size:33px}.compare{gap:12px}.wrap{padding:18px}.board{padding:13px}.axis,.row{grid-template-columns:105px minmax(0,1fr) 17px;gap:6px}.row-name{font-size:10px}.metrics{gap:5px}.metric{padding:9px 7px}}
+    @media(max-width:730px){.compare{grid-template-columns:1fr}.wrap{padding:14px}.hero{gap:16px}.controls{padding:14px;gap:12px}.field{flex:1;min-width:120px}.field select{min-width:0;width:100%}.profile-info{order:3;flex:1}.actions{order:4;flex:1;justify-content:flex-end;margin-left:0}.footer-box{grid-template-columns:1fr;gap:12px}.row,.axis{grid-template-columns:minmax(95px,27%) minmax(0,1fr) 20px}.row-name{font-size:11px}.metric .value{font-size:23px}.board-head{margin-bottom:11px}.status-strip{font-size:11px}.brand{font-size:19px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M2 14h6l3.2-7.5 4.7 15 3.2-7.5H26" stroke="#d3fdff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>TEZAM <b>Pulse</b></div>
+      <span class="badge">SDK LAB · v0.1</span>
+    </header>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Планировщик зависимостей</p>
+        <h1>Загрузить не всё.<br><em>Открыть главное.</em></h1>
+        <p>Один каталог, одинаковые данные. Сравните последовательную загрузку со стратегией Pulse: сначала зависимые шаги, необходимые для работы с каталогом, затем менее срочные задачи.</p>
+      </div>
+      <div class="hero-verdict" aria-live="polite">
+        <div class="label">До первого действия</div>
+        <div class="gain" id="gain">—</div>
+        <div class="note" id="gain-note">Результат появится после прохождения контрольной точки.</div>
+      </div>
+    </section>
+    <section class="controls" aria-label="Настройки симуляции">
+      <div class="field"><label for="profile">Профиль сети (модель)</label><select id="profile"><option value="2g">2G · медленный</option><option value="4g" selected>4G · ограниченный</option><option value="wifi">Wi-Fi · быстрый</option></select></div>
+      <div class="field"><label for="concurrency">Потоки Pulse</label><select id="concurrency"><option value="2">2 параллельных</option><option value="4" selected>4 параллельных</option><option value="6">6 параллельных</option></select></div>
+      <div class="profile-info" id="profile-info"></div>
+      <div class="actions"><button class="primary" id="run" type="button"><span aria-hidden="true">▶</span> Запустить</button><button class="secondary" id="stop" type="button" disabled><span aria-hidden="true">■</span> Стоп</button></div>
+    </section>
+    <div class="status-strip">
+      <div id="status" role="status" aria-live="polite"><i class="dot"></i>Готово к запуску</div>
+      <div id="invariant" class="invariant">○ Проверка эквивалентности ожидает запуска</div>
+    </div>
+    <section class="compare" aria-label="Сравнение одинакового сценария">
+      <article class="board" id="serial-board">
+        <div class="board-head"><h2>Последовательно</h2><span class="badge serial">1 поток</span></div>
+        <div class="metrics">
+          <div class="metric"><label>Первое действие</label><div class="value" data-metric="ready">—</div></div>
+          <div class="metric"><label>Всё завершено</label><div class="value" data-metric="total">—</div></div>
+          <div class="metric"><label>Сетевые задачи</label><div class="value" data-metric="requests">0/0</div></div>
+        </div>
+        <div class="chart-labels"><span>Задача</span><span>Время выполнения</span></div>
+        <div class="axis"><span></span><div class="ticks" data-ticks></div><span></span></div>
+        <div class="rows" data-rows></div>
+        <div class="legend"><span><i class="green"></i>До действия</span><span><i class="blue"></i>Видимое</span><span><i class="violet"></i>Фон</span><span><i class="line"></i>Действие доступно</span></div>
+      </article>
+      <article class="board pulse" id="pulse-board">
+        <div class="board-head"><h2>TEZAM Pulse</h2><span class="badge engine" id="pulse-badge">DAG · 4 потока</span></div>
+        <div class="metrics">
+          <div class="metric"><label>Первое действие</label><div class="value" data-metric="ready">—</div></div>
+          <div class="metric"><label>Всё завершено</label><div class="value" data-metric="total">—</div></div>
+          <div class="metric"><label>Сетевые задачи</label><div class="value" data-metric="requests">0/0</div></div>
+        </div>
+        <div class="chart-labels"><span>Задача</span><span>Время выполнения</span></div>
+        <div class="axis"><span></span><div class="ticks" data-ticks></div><span></span></div>
+        <div class="rows" data-rows></div>
+        <div class="legend"><span><i class="green"></i>До действия</span><span><i class="blue"></i>Видимое</span><span><i class="violet"></i>Фон</span><span><i class="line"></i>Действие доступно</span></div>
+      </article>
+    </section>
+    <aside class="footer-box">
+      <div>
+        <strong>Что именно тестируется</strong>
+        <p id="model-summary"></p>
+        <p>Зелёная линия отмечает готовность интерфейса к просмотру и выбору товара. Это не оформление заказа: операции записи и оплаты не выполняются.</p>
+      </div>
+      <div>
+        <strong>Честный тест модели</strong>
+        <p>Это синтетическая модель, а не измерение реального сайта, мобильного устройства или Telegram. Оба режима получают одинаковый набор задач и объём данных; потоки каждой стороны делят одинаковую пропускную способность. Последовательный вариант намеренно использует один поток как иллюстрацию waterfall; он не является вручную оптимизированным параллельным эталоном. Для такого сравнения используйте <code>node bench/benchmark.mjs</code>.</p>
+        <p>Для локального запуска из корня пакета: <code>python3 -m http.server 8080</code> → <code>http://localhost:8080/examples/demo.html</code>. Никаких внешних запросов и сторонних зависимостей.</p>
+      </div>
+    </aside>
+    <noscript>Для запуска интерактивного демо необходим JavaScript.</noscript>
+  </main>
+  <script type="module" src="./demo.mjs"></script>
+</body>
+</html>

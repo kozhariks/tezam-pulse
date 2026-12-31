@@ -1,0 +1,11 @@
+import { PulseScheduler, PulseObserver, SafeReadClient, verifyEquivalent, type PulseTask } from '@tezam/pulse';
+import { compileActionFrontier } from '@tezam/pulse/action-frontier';
+const observer = new PulseObserver();
+const scheduler = new PulseScheduler({ onEvent: observer.onEvent, strictReadiness: true });
+const reads = new SafeReadClient({ operations: { catalog: { method: 'GET', dedupe: true, execute: async () => ({ items: [] }) } } });
+const scope = reads.createScope({ tenant: 'demo', authContext: {}, generation: 1 });
+const tasks: PulseTask[] = [{ id: 'catalog', priority: 'critical', run: ({ signal }) => reads.read(scope, { operation: 'catalog', method: 'GET' }, { signal }) }];
+observer.declareTasks(tasks);
+const outcome = await scheduler.run(tasks, { onReady(s) { if (s.isCurrent()) verifyEquivalent({ items: [] }, s.results.get('catalog')); } });
+if (outcome.isCurrent()) observer.report();
+void compileActionFrontier;

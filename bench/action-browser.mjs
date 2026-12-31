@@ -8,6 +8,7 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 import {compileActionGraph,applyActionGraph} from '../src/action-compiler.mjs';
+import {selectJourneyOptimization} from '../src/journey-selector.mjs';
 
 const [playwrightPath,executablePath]=process.argv.slice(2);
 if(!playwrightPath||!executablePath)throw Error('Usage: node bench/action-browser.mjs <playwright index.mjs> <Chromium executable>');
@@ -136,6 +137,12 @@ async function browserReplay({fixture,criticalIds,signal},throttle=false){
 }
 try{
  browser=await chromium.launch({executablePath,headless:true});
+ if(process.argv.includes('--journey-select')){
+ const plans={baseline:nodes.map(n=>n.id),compact:['auth','shell','catalog','pricing','stock'],unsafe:['auth','shell']};
+ const selected=await selectJourneyOptimization({journeyId:'cart-browser',buildId,contractId,isolation:'test-fixtures-only',cases:[{caseId:'normal',profileId:'slow4g',split:'train',fixture:fixtures[0].fixture},{caseId:'holdout',profileId:'slow4g',split:'holdout',fixture:fixtures[3].fixture}],plans:[{id:'compact'},{id:'unsafe'}],trainPairs:3,confirmationPairs:3,maxReplays:30,replayTimeoutMs:20000,check:(o,c)=>check(o,c.fixture),replay:async({planId,fixture,signal})=>{const o=await browserReplay({fixture,criticalIds:plans[planId],signal},true);return {completed:o.completed,errors:o.observation.status==='rejected'?1:0,elapsedMs:o.actionMs,steps:[{id:'ready',startMs:0,readyMs:o.readyMs},{id:'cart',startMs:o.readyMs,readyMs:o.actionMs}],outcome:{observation:o.observation,effects:o.effects}};}});
+ console.log(JSON.stringify({fixture:'local synthetic browser fixture; NOT TEZAM',selected},null,2));
+ assert.equal(selected.selectedPlanId,'compact');
+ }else{
  const plan=await compileActionGraph({buildId,actionId,contractId,nodes,mandatoryRoots,cases,replay:browserReplay,maxReplays:160,replayTimeoutMs:20000});
  assert.ok(plan.eligible,JSON.stringify(plan));
  assert.deepEqual(plan.deferredIds,['hero','recommendations','reviews']);
@@ -152,4 +159,5 @@ try{
  }
  const median=(a,k)=>a.map(x=>x[k]).sort((a,b)=>a-b)[1];
  console.log(JSON.stringify({fixture:'independent browser/HTTP app; NOT TEZAM; synthetic bytes',plan:{criticalIds:plan.criticalIds,deferredIds:plan.deferredIds,baselineEncodedBytes:plan.baselineEncodedBytes,selectedEncodedBytes:plan.selectedEncodedBytes,replayCount:plan.replayCount,rejected:plan.rejected,caseCounts:plan.caseCounts},profile:{rttMs:150,downBytesPerSecond:200000,runsPerArm:3},runs,median:{baselineReadyMs:median(runs.baseline,'readyMs'),candidateReadyMs:median(runs.candidate,'readyMs'),baselineActionMs:median(runs.baseline,'actionMs'),candidateActionMs:median(runs.candidate,'actionMs')}},null,2));
+}
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

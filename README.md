@@ -1,6 +1,6 @@
 # TEZAM Pulse ⚡
 
-**Action-first scheduling SDK / исследовательский прототип.** v0.6.0-alpha.1 · Private R&D.
+**Action-first scheduling SDK / исследовательский прототип.** v0.7.0-alpha.1 · Private R&D.
 
 Pulse управляет не просто временем загрузки страницы, а временем до конкретного полезного действия (каталог доступен, можно выбрать товар, открыть бронь). Сначала критический граф, затем остальные операции. Браузер и сервер не меняют криптографию, авторизацию или бизнес-правила.
 
@@ -119,3 +119,6 @@ No automatic source splitting or production speed claim.
 
 ## Pulse Journey (v0.6)
 Deterministic browser journey audit and paired performance/equivalence gate. See [Journey](docs/JOURNEY.md).
+
+## Pulse Journey Selector (v0.7)
+Deterministic candidate selection with paired trials and isolated holdout confirmation. See [Journey Selector](docs/JOURNEY-SELECTOR.md).

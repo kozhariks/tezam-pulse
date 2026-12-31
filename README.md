@@ -1,6 +1,6 @@
 # TEZAM Pulse ⚡
 
-**Action-first scheduling SDK / исследовательский прототип.** v0.2.0-alpha.1 · Private R&D.
+**Action-first scheduling SDK / исследовательский прототип.** v0.6.0-alpha.1 · Private R&D.
 
 Pulse управляет не просто временем загрузки страницы, а временем до конкретного полезного действия (каталог доступен, можно выбрать товар, открыть бронь). Сначала критический граф, затем остальные операции. Браузер и сервер не меняют криптографию, авторизацию или бизнес-правила.
 
@@ -116,3 +116,6 @@ No automatic source splitting or production speed claim.
 ## Build Delivery Audit (v0.5.0-alpha.1)
 
 [Build Delivery Audit](docs/BUILD-DELIVERY-AUDIT.md) checks declared route and offline dependency closure against the build and actual precache list. Report-only; no automatic removal or functional offline guarantee.
+
+## Pulse Journey (v0.6)
+Deterministic browser journey audit and paired performance/equivalence gate. See [Journey](docs/JOURNEY.md).

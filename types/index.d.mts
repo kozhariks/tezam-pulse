@@ -13,3 +13,5 @@ export * from './build-delivery-audit.mjs';
 export * from './journey.mjs';
 export * from './journey-selector.mjs';
 export * from './journey-planner.mjs';
+export * from './execution-witness.mjs';
+export * from './release-certificate.mjs';

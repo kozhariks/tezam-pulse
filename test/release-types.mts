@@ -1,0 +1,10 @@
+import {createWitnessedJourneyRunner,verifyJourneyExecution,searchWitnessedJourneyGraph,signJourneyRelease,verifyJourneyRelease} from '../types/index.mjs';
+import {hashPulseBuild} from '../types/build-fingerprint.mjs';
+import {generateJourneyPlans} from '../types/journey-planner.mjs';
+import type {JourneyGraphInput} from '../types/journey-planner.mjs';
+const graph:JourneyGraphInput={journeyId:'shop',buildId:'build',contractId:'contract',checkpoints:['open','cart'],nodes:[{id:'catalog',effect:'read',deferable:true,baselineStage:0,latestStage:1,encodedBytes:100,deps:[]}]};
+const plan=generateJourneyPlans(graph).baseline;
+const r=createWitnessedJourneyRunner({graph,plan,runTask:()=>null});
+void verifyJourneyExecution({graph,plan,receipt:r.receipt()});
+void searchWitnessedJourneyGraph({...graph,isolation:'test-fixtures-only',cases:[{caseId:'train',profileId:'wifi',split:'train'},{caseId:'hold',profileId:'wifi',split:'holdout'}],check:()=>true,replay:()=>({completed:true,errors:0,elapsedMs:3,steps:[{id:'open',startMs:0,readyMs:1},{id:'cart',startMs:1,readyMs:3}],execution:r.receipt(),outcome:{ok:true}})});
+void hashPulseBuild;void signJourneyRelease;void verifyJourneyRelease;

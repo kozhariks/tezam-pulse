@@ -7,6 +7,8 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 import {searchJourneyGraph} from '../src/journey-planner.mjs';
+import {searchWitnessedJourneyGraph} from '../src/execution-witness.mjs';
+const witnessed=process.argv.includes('--witnessed');
 const [playwrightPath,executablePath]=process.argv.slice(2);
 if(!playwrightPath||!executablePath)throw Error('Usage: node bench/journey-graph-browser.mjs <playwright index.mjs> <Chromium executable>');
 const {chromium}=await import(pathToFileURL(resolve(playwrightPath)).href);
@@ -21,12 +23,13 @@ const graph={journeyId:'checkout-browser',buildId:'fixture-v08',contractId:'fixt
 const fixtures=[{caseId:'normal',profileId:'slow4g',split:'train',fixture:{sku:'A-1',price:89,currency:'BYN'}},
  {caseId:'holdout',profileId:'slow4g',split:'holdout',fixture:{sku:'B-9',price:145.5,currency:'RUB'}}];
 const sessions=new Map(),assets=new Map(graph.nodes.filter(n=>n.effect==='asset').map(n=>[n.id,randomBytes(n.encodedBytes)]));
-const modules=new Map(await Promise.all(['journey-planner.mjs','journey.mjs','journey-selector.mjs','verify.mjs'].map(async n=>['/'+n,await readFile(new URL('../src/'+n,import.meta.url))])));
+const modules=new Map(await Promise.all(['journey-planner.mjs','journey.mjs','journey-selector.mjs','verify.mjs','execution-witness.mjs'].map(async n=>['/'+n,await readFile(new URL('../src/'+n,import.meta.url))])));
 const script=String.raw
 `
 import {createJourneyStageRunner} from '/journey-planner.mjs';
+import {createWitnessedJourneyRunner} from '/execution-witness.mjs';
 const {graph,plan}=window.config;const sid=location.pathname.split('/')[1];const root=document.querySelector('main');
-const runner=createJourneyStageRunner({graph,plan,concurrency:4,runTask:async(n,{signal})=>{
+const runner=(window.config.witnessed?createWitnessedJourneyRunner:createJourneyStageRunner)({graph,plan,concurrency:4,runTask:async(n,{signal})=>{
   const r=await fetch('/'+sid+'/read/'+n.id,{cache:'no-store',signal});
   if(!r.ok)throw Error('Read failed');
   return n.effect==='asset'?r.arrayBuffer():r.json();
@@ -48,7 +51,7 @@ try{
    const [_,receipt]=await Promise.all([runner.runStage('cart-ready'),fetch('/'+sid+'/cart',{method:'POST',
      headers:{'Content-Type':'application/json'},body:JSON.stringify({sku:item.sku,quantity:1})}).then(async r=>{if(!r.ok)throw Error('cart');return r.json();})]);
    const summary=document.createElement('p');summary.id='receipt';summary.textContent=receipt.sku+'|'+receipt.quantity+'|'+receipt.price+'|'+receipt.currency;root.append(summary);
-   window.doneMs=performance.now();document.body.dataset.complete='true';
+   window.doneMs=performance.now();window.execution=runner.receipt?.();document.body.dataset.complete='true';
   }catch{document.body.dataset.error='true';}
  };
 }catch{document.body.dataset.error='true';}
@@ -59,7 +62,7 @@ const server=createServer(async(req,res)=>{
  if(modules.has(url.pathname))return send(200,modules.get(url.pathname),'text/javascript');
  if(url.pathname==='/app.mjs')return send(200,script,'text/javascript');
  if(!s)return send(404,{error:'unknown'});
- if(!op)return send(200,'<!doctype html><meta charset="utf-8"><title>Pulse staged fixture</title><main></main><script>window.config='+JSON.stringify({graph,plan:s.plan}).replaceAll('<','\\u003c')+'</script><script type="module" src="/app.mjs"></script>','text/html');
+ if(!op)return send(200,'<!doctype html><meta charset="utf-8"><title>Pulse staged fixture</title><main></main><script>window.config='+JSON.stringify({graph,plan:s.plan,witnessed}).replaceAll('<','\\u003c')+'</script><script type="module" src="/app.mjs"></script>','text/html');
  if(op==='read'&&req.method==='GET'){
   s.reads.push(k);
   if(k==='auth')return send(200,{allowed:true});
@@ -85,7 +88,7 @@ const base='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
  browser=await chromium.launch({executablePath,headless:true});
- const decision=await searchJourneyGraph({...graph,isolation:'test-fixtures-only',cases:fixtures,maxPlans:2,trainPairs:3,confirmationPairs:3,maxReplays:30,
+ const decision=await (witnessed?searchWitnessedJourneyGraph:searchJourneyGraph)({...graph,isolation:'test-fixtures-only',cases:fixtures,maxPlans:2,trainPairs:3,confirmationPairs:3,maxReplays:30,
   // This is a tiny sample used for smoke validation, not release acceptance.
   maxP95RegressionMs:120,maxP95RegressionPercent:10,
   check:(o,{fixture:f})=>o.sku===f.sku&&o.price===f.price&&o.currency===f.currency&&o.receipt===f.sku+'|1|'+f.price+'|'+f.currency&&
@@ -105,8 +108,8 @@ try{
     await page.getByRole('button',{name:'Add to cart'}).click();
     await page.locator('body[data-complete=true]').waitFor({timeout:15000});
     const v=await page.evaluate(()=>({sku:document.querySelector('#sku').textContent,price:Number(document.querySelector('#price').textContent),
-     currency:document.querySelector('#currency').textContent,receipt:document.querySelector('#receipt').textContent,readyMs:window.readyMs,doneMs:window.doneMs}));
-    return {completed:true,errors,elapsedMs:v.doneMs,steps:[{id:'catalog-ready',startMs:0,readyMs:v.readyMs},{id:'cart-ready',startMs:v.readyMs,readyMs:v.doneMs}],
+     currency:document.querySelector('#currency').textContent,receipt:document.querySelector('#receipt').textContent,readyMs:window.readyMs,doneMs:window.doneMs,execution:window.execution}));
+    return {completed:true,errors,elapsedMs:v.doneMs,execution:v.execution,steps:[{id:'catalog-ready',startMs:0,readyMs:v.readyMs},{id:'cart-ready',startMs:v.readyMs,readyMs:v.doneMs}],
      outcome:{sku:v.sku,price:v.price,currency:v.currency,receipt:v.receipt,lines:structuredClone(s.lines),reads:[...s.reads].sort()}};
    }finally{signal.removeEventListener('abort',close);await close();sessions.delete(id);}
   }

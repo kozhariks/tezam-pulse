@@ -125,3 +125,6 @@ Deterministic candidate selection with paired trials and isolated holdout confir
 
 ## Pulse Journey Planner (v0.8)
 Deterministic graph-derived stage plans, paired verification, explicit bounded stage execution, and opt-in compatible release selection. See [Journey Planner](docs/JOURNEY-PLANNER.md).
+
+## Pulse Execution Witness & Signed Release (v0.9)
+Measured task execution, transcript commitment, ECDSA-scoped build-bound releases, and offline JSON CLI. See [architecture](docs/ARCHITECTURE.md) and [release integration](docs/RELEASE-CERTIFICATE.md). The Python adapter exercises planning portability, not universal automatic acceleration.

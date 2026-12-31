@@ -1,6 +1,6 @@
 {
   "name": "@tezam/pulse",
-  "version": "0.8.0-alpha.1",
+  "version": "0.9.0-alpha.1",
   "private": true,
   "description": "Experimental action-readiness scheduler, Capsule compiler, and policy-aware read SDK",
   "type": "module",
@@ -92,6 +92,21 @@
       "types": "./types/journey-planner.d.mts",
       "import": "./src/journey-planner.mjs",
       "default": "./src/journey-planner.mjs"
+    },
+    "./execution-witness": {
+      "types": "./types/execution-witness.d.mts",
+      "import": "./src/execution-witness.mjs",
+      "default": "./src/execution-witness.mjs"
+    },
+    "./release-certificate": {
+      "types": "./types/release-certificate.d.mts",
+      "import": "./src/release-certificate.mjs",
+      "default": "./src/release-certificate.mjs"
+    },
+    "./build-fingerprint": {
+      "types": "./types/build-fingerprint.d.mts",
+      "import": "./src/build-fingerprint.mjs",
+      "default": "./src/build-fingerprint.mjs"
     }
   },
   "scripts": {
@@ -107,8 +122,12 @@
     "docs",
     "examples",
     "bench",
-    "README.md"
+    "README.md",
+    "bin"
   ],
   "license": "UNLICENSED",
-  "types": "./types/index.d.mts"
+  "types": "./types/index.d.mts",
+  "bin": {
+    "pulse": "./bin/pulse.mjs"
+  }
 }

@@ -12,3 +12,4 @@ export * from './action-projection.mjs';
 export * from './build-delivery-audit.mjs';
 export * from './journey.mjs';
 export * from './journey-selector.mjs';
+export * from './journey-planner.mjs';

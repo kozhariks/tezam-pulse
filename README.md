@@ -99,7 +99,7 @@ Action Frontier toy tests: 128 synthetic booking states reduce to 4 distinct beh
 
 TEZAM pilot with feature flag: admin catalog, Telegram Mini App, tenant web storefront; original vs optimized conventional vs Pulse with identical actions, outputs, cache/device/network, p50/p95. No code from the existing private TEZAM repository or live credentials is bundled. No production changes are made by this prototype. More detail: [research roadmap](docs/RESEARCH.md) and [TEZAM pilot integration contract](docs/TEZAM-INTEGRATION.md).
 
-Private R&D — no public release/license or automatic package publication.
+Public source for experimental R&D; package remains private and UNLICENSED. No automatic npm publication.
 
 ## Asset Capsule (v0.3.0-alpha.1)
 
@@ -122,3 +122,6 @@ Deterministic browser journey audit and paired performance/equivalence gate. See
 
 ## Pulse Journey Selector (v0.7)
 Deterministic candidate selection with paired trials and isolated holdout confirmation. See [Journey Selector](docs/JOURNEY-SELECTOR.md).
+
+## Pulse Journey Planner (v0.8)
+Deterministic graph-derived stage plans, paired verification, explicit bounded stage execution, and opt-in compatible release selection. See [Journey Planner](docs/JOURNEY-PLANNER.md).

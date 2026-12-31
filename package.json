@@ -1,6 +1,6 @@
 {
   "name": "@tezam/pulse",
-  "version": "0.7.0-alpha.1",
+  "version": "0.8.0-alpha.1",
   "private": true,
   "description": "Experimental action-readiness scheduler, Capsule compiler, and policy-aware read SDK",
   "type": "module",
@@ -87,6 +87,11 @@
       "types": "./types/journey-selector.d.mts",
       "import": "./src/journey-selector.mjs",
       "default": "./src/journey-selector.mjs"
+    },
+    "./journey-planner": {
+      "types": "./types/journey-planner.d.mts",
+      "import": "./src/journey-planner.mjs",
+      "default": "./src/journey-planner.mjs"
     }
   },
   "scripts": {
